@@ -270,14 +270,14 @@
             <h1 id="question-title" tabindex="-1"></h1>
             <div id="session-code"></div>
             <div class="options" id="options" role="group" aria-label="Варианты ответа"></div>
+            <footer class="question-actions">
+              <div id="feedback" aria-live="polite"></div>
+              <button type="button" id="next-question" class="button primary" data-action="next" disabled>Следующий вопрос</button>
+            </footer>
           </article>
           <aside class="session-aside" id="session-aside"></aside>
         </div>
       </div>
-      <footer class="session-footer" id="session-footer">
-        <div id="feedback" aria-live="polite"></div>
-        <button type="button" id="next-question" class="button primary" data-action="next" disabled>Следующий вопрос</button>
-      </footer>
     </div>`;
   }
 
