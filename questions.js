@@ -5514,7 +5514,7 @@ window.PHYSIOLOGY = {
         {
           "id": "autonomic-18-1",
           "number": 1,
-          "text": "любой из перечисленных"
+          "text": "любой из пернчисленных"
         },
         {
           "id": "autonomic-18-2",
@@ -5810,7 +5810,7 @@ window.PHYSIOLOGY = {
         {
           "id": "autonomic-26-1",
           "number": 1,
-          "text": "любой из перечисленных"
+          "text": "любой из пернчисленных"
         },
         {
           "id": "autonomic-26-2",
@@ -5857,7 +5857,7 @@ window.PHYSIOLOGY = {
         {
           "id": "autonomic-27-3",
           "number": 3,
-          "text": "любой из перечисленных"
+          "text": "любой из пернчисленных"
         },
         {
           "id": "autonomic-27-4",
