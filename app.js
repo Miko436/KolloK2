@@ -25,7 +25,6 @@
     circle:'<circle cx="12" cy="12" r="7"/>', play:'<path d="m8 5 12 7-12 7V5Z"/>',
     search:'<circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/>',
     chevron:'<path d="m6 9 6 6 6-6"/>', repeat:'<path d="M4 10V5m0 5h5m-5 0a8 8 0 1 1 1 7"/>',
-    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
     clock:'<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>'
   };
   const art = ['bolt','shield','muscle','network'];
@@ -48,8 +47,6 @@
   };
   const source = q => `№ ${q.number} в тесте · PDF, стр. ${q.page}`;
   const prompt = q => `${q.kind === 'statement' ? `<span class="statement">${statement}</span>` : ''}${escape(q.prompt)}`;
-  const codeHelp = () => `<details class="code-help"><summary>Как читать коды В и Н</summary>
-    <p>Первые две буквы обозначают верность утверждений (В — верно, Н — неверно). Третья буква показывает, есть ли причинная связь (В — есть, Н — нет).</p></details>`;
   const cards = new Map(sections.map(s => [s.id, study.selectedQuestions([s.id])]));
   const date = new Intl.DateTimeFormat('ru', {dateStyle:'short', timeStyle:'short'});
   let route = {view:'home'};
@@ -246,7 +243,6 @@
         <summary><span><span class="reference-meta">${section.title} · № ${q.number}</span><strong>${prompt(q)}</strong></span>
           <span class="reference-aside">${badge(study.status(q))}${icon('chevron',18)}</span></summary>
         <div class="reference-body">
-          ${q.kind==='statement'?codeHelp():''}
           <ol class="reference-options">${q.options.map(o=>`<li data-option="${o.id}"><span>${escape(o.text)}</span>${o.id===q.correctId?'<strong class="answer-mark" hidden>Правильный ответ</strong>':''}</li>`).join('')}</ol>
           <div class="actions">${button('reveal','Показать правильный ответ','secondary','aria-pressed="false"')}
             ${button('single','Открыть в тренажёре','primary',`data-id="${q.id}"`,'play')}</div>
@@ -268,7 +264,6 @@
           <article class="question surface" aria-labelledby="question-title">
             <div class="question-meta" id="question-meta"></div>
             <h1 id="question-title" tabindex="-1"></h1>
-            <div id="session-code"></div>
             <div class="options" id="options" role="group" aria-label="Варианты ответа"></div>
             <footer class="question-actions">
               <div id="feedback" aria-live="polite"></div>
@@ -305,7 +300,6 @@
     el('question-meta').innerHTML = metas;
     el('question-title').innerHTML = prompt(q);
     el('options').innerHTML = renderedOptions;
-    el('session-code').innerHTML = q.kind==='statement' ? codeHelp() : '';
     el('session-aside').innerHTML = `<section class="surface session-details"><h2>Текущая сессия</h2>
       <dl><div><dt>Режим</dt><dd>${modes[s.mode]}</dd></div><div><dt>Темы</dt><dd>${s.sections.map(id=>sectionById.get(id).title).join('<br>')}</dd></div></dl>
       <p><kbd>1</kbd>–<kbd>5</kbd> выбрать ответ<br><kbd>Enter</kbd> перейти дальше</p></section>`;
@@ -336,9 +330,9 @@
     next.disabled = !answered;
     next.dataset.question = q.id;
     next.textContent = s.cursor+1 === s.items.length ? 'Завершить' : 'Следующий вопрос';
-    el('feedback').innerHTML = `<div class="feedback ${answered?(correct?'good-text':'bad-text'):''}">${icon(answered?(correct?'check':'close'):'info',20)}
-      <div><strong>${answered ? (correct?'Верно':'Неверно') : 'Выберите ответ'}</strong>
-      <span>${answered ? (correct?'Вопрос усвоен':'Правильный вариант выделен') : 'Один вариант из пяти'}</span></div></div>`;
+    el('feedback').innerHTML = answered
+      ? `<strong class="${correct?'good-text':'bad-text'}">${correct?'Верно':'Неверно'}</strong>`
+      : '';
     if (study.storageIssue) notice('Браузер не смог сохранить прогресс.');
   }
 
